@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Caixa de Picolés</title>
+<title>Caixa Picoles</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: o cartaz da sorveteria, cremoso e colorido
@@ -138,9 +138,39 @@ $("nova").addEventListener("click", () => { limpar(); msg("", ""); });
 // ---- Código de barras ----
 // Cada código aponta para um tipo: Fruta, Leite, Ítu, Skimo ou Crocante.
 const CODIGOS = {
- // "7891234567890": "Fruta",
+ "035399540431": "Fruta", // Limão
+ "035399540448": "Fruta", // Abacaxi
+ "035399540455": "Fruta", // Maracujá
+ "035399540462": "Fruta", // Uva
+ "035399540479": "Fruta", // Groselha
+ "035399540486": "Fruta", // Pinta-Língua
+ "035399540493": "Leite", // Banana com Chocolate
+ "035399540509": "Leite", // Chiclete
+ "035399540516": "Leite", // Chocolate
+ "035399540523": "Leite", // Doce de Leite
+ "035399540530": "Leite", // Coco
+ "035399540547": "Leite", // Coco Queimado
+ "035399540554": "Leite", // Leite Condensado
+ "035399540561": "Leite", // Leitinho
+ "035399540578": "Leite", // Morango Cremoso
+ "035399540585": "Leite", // Milho Verde
+ "035399540592": "Leite", // Mousse de Maracujá
+ "035399540608": "Crocante", // Brigadeiro
+ "035399540615": "Crocante", // Pistache
+ "035399540622": "Skimo", // Skimo
+ "035399540639": "Ítu", // Menta com Chocolate
+ "035399540646": "Ítu", // Céu Azul com Morango
+ "035399540653": "Ítu", // Marshmallow
+ "035399540660": "Ítu", // Chocolate Belga
+ "035399540677": "Ítu", // Iogurte de Morango
+ "035399540684": "Ítu", // Pamonha
+ "035399540691": "Fruta", // Genérico
+ "035399540707": "Leite", // Genérico
+ "035399540714": "Crocante", // Genérico
 };
 const TIPO = Object.fromEntries(PICOLES.map((x, i) => [x.n, i]));
+// Aceita o código com ou sem zeros à esquerda (UPC-A de 12 dígitos ou EAN-13)
+const MAPA = {}; for (const k in CODIGOS) MAPA[k.replace(/^0+/, "")] = CODIGOS[k];
 function msg(t, c) { $("msg").textContent = t; $("msg").className = c; }
 function beep(f) {
  try { const a = beep.a || (beep.a = new AudioContext()), o = a.createOscillator(), g = a.createGain();
@@ -154,7 +184,8 @@ function soma(i) {
 }
 function scan(bruto) {
  const c = bruto.replace(/\s/g, ""); if (c.length < 4) return;
- if (Object.prototype.hasOwnProperty.call(CODIGOS, c) && CODIGOS[c] in TIPO) { soma(TIPO[CODIGOS[c]]); return; }
+ const k = c.replace(/^0+/, "");
+ if (Object.prototype.hasOwnProperty.call(MAPA, k) && MAPA[k] in TIPO) { soma(TIPO[MAPA[k]]); return; }
  msg("Código não cadastrado: " + c, "err"); beep(300);
 }
 $("codigo").addEventListener("keydown", e => {
